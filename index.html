@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header> <!-- Cabeçalho com título principal da página -->
+        <h1>
+            <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Logo da Netflix">
+        </h1>
+        <button id="theme-toggle" aria-label="Alternar tema">🌙</button>
+    </header>
+
+    <main><!-- Conteúdo principal do documento; central para o objetivo da página -->
+        <h2>Quem está assistindo?</h2>
+        <section class="profiles" aria-label="Perfis de usuário"> <!-- Seção de perfis de usuário -->
+            <ul class="profiles-list"> <!-- Lista semântica de perfis -->
+                <li class="profile"> <!-- Item de lista para cada perfil -->
+                <a href="catalogo/catalogo.html" aria-label="Entrar no catálogo do perfil 1" data-profile-name="perfil 1" data-profile-image="assets/perfil-1.jpg">
+                        <figure> <!-- Figura representando o perfil -->
+                            <img class="profile-image" src="assets/perfil-1.jpg" alt="uma imagem de uma pessoa do perfil 1" /> <!-- Imagem do perfil -->
+                            <figcaption>perfil 1</figcaption> <!-- Legenda da imagem -->
+                        </figure>
+                    </a>
+                </li>
+
+                <li class="profile"> <!-- Segundo perfil como item de lista -->
+                <a href="catalogo/catalogo.html" aria-label="Entrar no catálogo do perfil 2" data-profile-name="perfil 2" data-profile-image="assets/perfil-1D.jpg">
+                        <figure>
+                            <img class="profile-image" src="assets/perfil-1D.jpg" alt="uma imagem de desenho do perfil 2" />
+                            <figcaption>perfil 2</figcaption>
+                        </figure>
+                    </a>
+                </li> <!-- Item para adicionar novo perfil -->
+
+                <li class="profile">
+                    <figure>
+                        <img class="profile-image" src="assets/Adicionar-perfil.jpg" alt="uma imagem com simbolo de mais para adicionar um novo perfil">
+                        <figcaption>Adicionar Perfil</figcaption>
+                    </figure>
+                </li>
+            </ul>
+            <div class="manage-profiles-wrap">
+                <button class="manage-profiles-btn" type="button">Gerenciar perfis</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+/* Reset básico para remover margens e paddings padrão */
+* {
+    margin: 0; /* Remove margem externa de todos os elementos */
+    padding: 0; /* Remove preenchimento interno de todos os elementos */
+    box-sizing: border-box; /* Inclui padding e border no cálculo da largura/altura */
+}
+
+/* Estilo do corpo da página */
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Define a família de fontes padrão */
+    background-color: #000; /* Fundo preto como na Netflix */
+    color: #fff; /* Cor do texto branca */
+    display: flex; /* Usa flexbox para layout */
+    flex-direction: column; /* Direção vertical */
+    align-items: center; /* Centraliza horizontalmente */
+    min-height: 100vh; /* Altura mínima da viewport */
+    padding: 20px; /* Espaçamento interno */;
+}
+
+/* Estilo do cabeçalho */
+header {
+    position: relative; /* Referência para h2 e demais itens */
+    width: 100%; /* Ocupa toda a largura disponível */
+    margin-bottom: 0px; /* Mais espaço entre cabeçalho e perfis */
+}
+
+/* Estilo do título principal (Netflix) */
+header h1 {
+    position: fixed; /* Fica preso no canto da tela */
+    left: 20px; /* Espaçamento a partir da borda esquerda da tela */
+    top: 20px; /* Espaçamento a partir do topo da tela */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 2.5rem; /* Tamanho grande da fonte */
+    font-weight: bold; /* Peso da fonte em negrito */
+    color: #e50914; /* Cor vermelha da Netflix */
+    margin: 0; /* Remove margin padrão */
+    z-index: 10; /* Garante que esteja acima do conteúdo */
+}
+
+.logo {
+    width: 150px;
+    position: relative;
+    top: 20px;
+    left: 20px;
+}
+
+
+
+main {
+    position: relative;
+    bottom: 20px;
+    display: flex; /* Usa flexbox */
+    flex-direction: column;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    flex-grow: 1; /* Permite que o main cresça */
+    padding-top: 100px; /* Espaço para o cabeçalho fixo */
+}
+
+
+
+
+
+main h2 {
+    margin-bottom: 20px;
+    
+}
+
+/* Estilo da seção de perfis */
+.profiles {
+    display: flex; /* Layout flexível para os perfis */
+    flex-direction: column;
+    gap: 24px; /* Espaçamento entre perfis e botão */
+    flex-wrap: wrap; /* Permite quebra de linha */
+    justify-content: center; /* Centraliza os perfis */
+    align-items: center;
+}
+
+.manage-profiles-wrap {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.manage-profiles-btn {
+    background-color: rgba(229, 9, 20, 0.95);
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 700px;
+    padding: 12px 26px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.manage-profiles-btn:hover,
+.manage-profiles-btn:focus {
+    background-color: #fff;
+    color: #000;
+    border-color: #e50914;
+    outline: none;
+    transform: translateY(-2px);
+}
+
+/* Lista semântica de perfis (retira marcadores) */
+.profiles-list {
+    list-style: none; /* Remove pontos/números */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Estilo de cada perfil */
+.profile { text-align: center; /* Centraliza o conteúdo */ cursor: pointer; /* Cursor de ponteiro para indicar interatividade */ transition: transform 0.3s ease; /* Transição suave para hover */ }
+
+/* Efeito de hover no perfil */
+.profile:hover {
+    transform: scale(1.1); /* Aumenta ligeiramente o tamanho */
+}
+
+.profile a {
+    text-decoration: none; /* Remove sublinhado */
+    color: inherit; /* Herda a cor do texto */
+    
+}
+
+/* Estilo da figura (imagem + legenda) */
+figure {
+    margin: 0; /* Remove margem */
+}
+
+/* Estilo da imagem do perfil */
+.profile-image {
+    width: 120px; /* Largura fixa */
+    height: 120px; /* Altura fixa */
+    border-radius: 10px; /* Bordas arredondadas */
+    object-fit: cover; /* Ajusta a imagem sem distorcer */
+    border: 3px solid transparent; /* Borda transparente para hover */
+    transition: border-color 0.3s ease; /* Transição para a borda */
+}
+
+/* Efeito de hover na imagem */
+.profile-image:hover {
+    border-color: #fff; /* Borda branca no hover */
+}
+
+/* Estilo do botão de toggle */
+#theme-toggle {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #fff;
+    z-index: 10;
+    transition: color 0.7s ease;
+}
+
+#theme-toggle:hover {
+    color: #e50914;
+}
+
+
+
+/* Light mode styles */
+body.light-mode {
+    background-color: #fff;
+    color: #000;
+}
+
+body.light-mode header h1 {
+    color: #e50914;
+}
+
+body.light-mode img:hover {
+    border-color: #000;
+}
+
+body.light-mode #theme-toggle {
+    color: #000;
+}
+
+body.light-mode figcaption {
+    color: #000;
+}
+
+body.light-mode #theme-toggle:hover {
+    color: #e50914;
+}
+
+
+/* Estilo da legenda da imagem */
+figcaption {
+    margin-top: 10px; /* Espaçamento superior */
+    font-size: 1rem; /* Tamanho da fonte */
+    color: #ccc; /* Cor cinza clara */
+    transition: color 0.3s ease; /* Transição para a cor */
+}
+
+/* Efeito de hover na legenda */
+figcaption:hover {
+    color: #fff; /* Cor branca no hover */
+}
+
+/* Responsividade para tablets */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    .logo {
+        width: 120px;
+        top: 0px;
+    }
+    
+    main {
+        bottom: 30px; /* Reduz espaçamento */
+        padding-top: 40px; /* Espaço para não sobrepor header */
+    }
+    
+    main h2 {
+        font-size: 1.3rem; /* Reduz o tamanho da fonte */
+        margin-bottom: 15px;
+    }
+    
+    .profiles {
+        gap: 15px; /* Reduz o espaçamento entre perfis */
+    }
+    
+    img {
+        width: 100px; /* Reduz a largura */
+        height: 100px; /* Reduz a altura */
+    }
+    
+    figcaption {
+        font-size: 0.9rem;
+    }
+}
+
+/* Responsividade para celulares pequenos */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        min-height: 100vh;
+    }
+     
+    .logo {
+        width: 100px;
+    }
+
+    #theme-toggle {
+        top: 35px;
+        right: 35px;
+    }
+
+    main {
+        bottom: 25px; /* Reduz ainda mais o espaçamento */
+        padding-top: 0px; /* Espaço adequado para header */
+    }
+    
+    main h2 {
+        font-size: 1.3rem;
+        margin-bottom: 30px;
+    }
+    
+    .profiles {
+        gap: 10px; /* Espaçamento mínimo */
+        width: 100%; /* Usa toda largura disponível */
+    }
+    
+    img {
+        width: 85px; /* Tamanho apropriado para mobile */
+        height: 85px;
+    }
+    
+    figcaption {
+        font-size: 0.8rem;
+        margin-top: 8px;
+    }
+}
